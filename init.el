@@ -24,7 +24,9 @@
 (when (file-exists-p custom-file) (load custom-file))
 (put 'dired-find-alternate-file 'disabled nil)
 
-(setq modus-themes-slanted-constructs t)
-(load-theme 'modus-vivendi t)
+(unless window-system
+  (setq modus-themes-slanted-constructs t)
+  (load-theme 'modus-vivendi t))
+
 (require 'kkp)
 (add-hook 'tty-setup-hook #'global-kkp-mode)
