@@ -123,7 +123,11 @@
   (c-add-style "google" google-c-style nil)
   (c-add-style "fdb" fdb-c-style nil)
   (defun my-c-style-setup ()
-    (when (or (eq major-mode 'c-mode) (eq major-mode 'c++-mode))
+    "Apply the file's C/C++ style after CC Mode has initialized."
+    ;; Directory-local settings are also read in temporary buffers whose
+    ;; major-mode names a language without initializing its editing mode.
+    (when (and (bound-and-true-p c-buffer-is-cc-mode)
+               (memq major-mode '(c-mode c++-mode)))
       (c-set-style my-c-style)))
   (add-hook 'hack-local-variables-hook #'my-c-style-setup))
 
