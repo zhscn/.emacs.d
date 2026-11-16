@@ -3,6 +3,7 @@
 
 (elpaca `(,@elpaca-order))
 (elpaca symbol-overlay)
+(elpaca kkp)
 (elpaca standard-themes)
 (elpaca page-break-lines)
 (elpaca (transient :host github :repo "magit/transient"))

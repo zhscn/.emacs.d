@@ -26,3 +26,5 @@
 
 (setq modus-themes-slanted-constructs t)
 (load-theme 'modus-vivendi t)
+(require 'kkp)
+(add-hook 'tty-setup-hook #'global-kkp-mode)
