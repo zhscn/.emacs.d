@@ -3,6 +3,7 @@
 
 (elpaca `(,@elpaca-order))
 (elpaca symbol-overlay)
+(elpaca standard-themes)
 (elpaca page-break-lines)
 (elpaca (transient :host github :repo "magit/transient"))
 (elpaca (telega :type git :host github :branch "master"))
