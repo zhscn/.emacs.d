@@ -43,9 +43,6 @@
 (elpaca lua-mode)
 (elpaca go-mode)
 (elpaca dockerfile-mode)
-(elpaca ccls)
-(elpaca lsp-mode)
 (elpaca meow)
-(elpaca flycheck)
 
 (provide 'init-packages)

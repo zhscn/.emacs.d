@@ -12,8 +12,6 @@
 (setq byte-compile-warnings '(cl-functions)
       package-enable-at-startup nil)
 
-(setenv "LSP_USE_PLISTS" "true")
-
 (push '(menu-bar-lines . 0) default-frame-alist)
 (push '(tool-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars) default-frame-alist)
