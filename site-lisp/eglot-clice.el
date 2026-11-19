@@ -37,6 +37,16 @@
   "Seconds to wait for a clice extension request."
   :type 'number :group 'eglot-clice)
 
+(defface eglot-clice-call-base-face
+  '((t (:foreground "OrangeRed")))
+  "Face for call tree nodes collected from base methods."
+  :group 'eglot-clice)
+
+(defface eglot-clice-call-derived-face
+  '((t (:foreground "orange")))
+  "Face for call tree nodes collected from derived methods."
+  :group 'eglot-clice)
+
 (defclass eglot-clice-server (eglot-lsp-server) ()
   :documentation "An Eglot connection supporting clice's extensions.")
 
@@ -311,7 +321,11 @@ An unstable listing is retried a bounded number of times."
   (let* ((type (plist-get node :callType))
          (tag (format "%s%s" (plist-get node :name)
                       (pcase type (1 " [base]") (2 " [derived]") (_ ""))))
-         (label `(push-button :tag ,tag :format "%[%t%]\n"
+         (face (pcase type
+                 (1 'eglot-clice-call-base-face)
+                 (2 'eglot-clice-call-derived-face)
+                 (_ widget-button-face)))
+         (label `(push-button :tag ,tag :format "%[%t%]\n" :button-face ,face
                               :clice-node ,node :keymap ,eglot-clice-tree-mode-map
                               :notify ,(lambda (&rest _)
                                          (eglot-clice--visit (plist-get node :location))))))
