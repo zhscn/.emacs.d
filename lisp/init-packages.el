@@ -44,6 +44,7 @@
 (elpaca rg)
 (elpaca lua-mode)
 (elpaca go-mode)
+(elpaca markdown-mode)
 (elpaca dockerfile-mode)
 (elpaca meow)
 
