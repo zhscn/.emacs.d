@@ -96,6 +96,8 @@
 (add-to-list 'auto-mode-alist '("\\.lagda.md\\'" . agda2-mode))
 
 (autoload #'cmake-mode "cmake-mode" nil t)
+(with-eval-after-load 'cmake-mode
+  (require 'init-cmake))
 (autoload #'agda2-mode "agda2-mode" nil t)
 
 (defun my-whitespace ()
